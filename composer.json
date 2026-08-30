@@ -1,0 +1,33 @@
+{
+    "name": "sec/opengraph-image",
+    "description": "Add Open Graph image to categories and landingpages.",
+    "version": "1.0.4",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Stefan Eik Christiansen",
+            "homepage": "https://uxcart.de/"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.6.0",
+        "shopware/storefront": "~6.6.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "Sec\\SecOpenGraphImage",
+        "label": {
+            "de-DE": "Open Graph Image",
+            "en-GB": "Open Graph Image"
+        },
+        "description": {
+            "de-DE": "Füge Kategorie- und Landingpage-Medien als Open Graph-, Twitter- und Schema-Vorschaubilder hinzu.",
+            "en-GB": "Add category and landing page media as Open Graph, Twitter and schema preview images."
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Sec\\": "src/"
+        }
+    }
+}

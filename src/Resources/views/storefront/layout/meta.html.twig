@@ -1,0 +1,34 @@
+{% sw_extends '@Storefront/storefront/layout/meta.html.twig' %}
+
+{% block layout_head_inner %}
+    {% set secOpenGraphImageUrl = null %}
+
+    {% if page.category is defined and page.category.media is defined and page.category.media %}
+        {% set secOpenGraphImageUrl = page.category.media.url %}
+    {% elseif page.landingPage is defined and page.landingPage %}
+        {% set secOpenGraphImageMediaId = page.landingPage.translated.customFields.sec_open_graph_image_media ?? null %}
+
+        {% if secOpenGraphImageMediaId %}
+            {% set secOpenGraphImageMediaCollection = searchMedia([secOpenGraphImageMediaId], context.context) %}
+            {% set secOpenGraphImageMedia = secOpenGraphImageMediaCollection.get(secOpenGraphImageMediaId) %}
+
+            {% if secOpenGraphImageMedia %}
+                {% set secOpenGraphImageUrl = secOpenGraphImageMedia.url %}
+            {% endif %}
+        {% endif %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{% block layout_head_meta_tags_image_og %}
+    {{- secOpenGraphImageUrl ?: parent() -}}
+{% endblock %}
+
+{% block layout_head_meta_tags_image_twitter %}
+    {{- secOpenGraphImageUrl ?: parent() -}}
+{% endblock %}
+
+{% block layout_head_meta_tags_image_meta %}
+    {{- secOpenGraphImageUrl ?: parent() -}}
+{% endblock %}
