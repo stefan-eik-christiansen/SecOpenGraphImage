@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.5] - 2026-11-28
+
+- added: plugin icon
+
 ## [1.0.4] - 2026-08-30
 
 - Änderung Namespace
